@@ -1,0 +1,1 @@
+I think this library could be useful in signing PHP code.. I've seen phar signing before, thinking of experimenting with something similar, so that code verification could be done. Not sure I have a specific use case yet, just day dreaming.
