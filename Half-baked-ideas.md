@@ -1,3 +1,5 @@
-I think this library could be useful in signing PHP code.. I've seen phar signing before, thinking of experimenting with something similar, so that code verification could be done. Not sure I have a specific use case yet, just day dreaming.
+TK: I think this library could be useful in signing PHP code.. I've seen phar signing before, thinking of experimenting with something similar, so that code verification could be done. Not sure I have a specific use case yet, just day dreaming.
 
 aztech-dev: you're not the only one :) one application I had thought of for this library is the superclosure library, which uses eval to deserialize closures. An issue that was raised at some point somewhere about the lib is that signing the serialized closures would make the lib safer by guaranteeing that the code passed to eval has not been tampered with before deserialization...
+
+TK: Yeah, that would be a good application for sure! I've daydreamed about pushing closures to another server to be run on particular events. If anyone can answer the "how do I prove someone actually ran my code and isn't lying" problem I'd be very interested :P 
