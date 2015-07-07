@@ -52,6 +52,7 @@ HmacDrbg needs to know a hash function. While this doesn't have to be the hash f
 
 
 **EcDH**
+
 I'm not sure encryption functionality should be in the class, as EcDH is a key agreement protocol. 
 
 Furthermore, since I'm reviewing the library to use a specified hash function, it seems the casual use of `$key = hash("sha256", $this->calculateSharedKey(), true)` might frustrate some attempts at using something else. IIRC, a hash function is sometimes advised to avoid a bias in the shared key (the shared point's X coordinate). It may not be essential to DH.
