@@ -15,35 +15,33 @@ We presently have a CurveOidMapper and a branch of mine has a HashAlgorithmOidMa
 I think this leaves us in good shape to continue with adding a sign and verify command to phpecc. 
 Ultimately, sign should only work if provided something like "secp256k1+sha512" or the params file specifying the domain to sign over. 
 
-SpecifiedEcDomainVersion ::= Integer (ECD v1, ECD v2, ECD v3)
+    SpecifiedEcDomainVersion ::= Integer (ECD v1, ECD v2, ECD v3)
+    FieldID ::= Sequence
+       Field Type   - Object Identifier
+       Optional Parameters - in our case, we include: 
+       Prime        - Integer
 
-FieldID ::= Sequence
-   Field Type   - Object Identifier
-   Optional Parameters - in our case, we include: 
-   Prime        - Integer
+    Curve::= Sequence
+      a    FieldElement
+      b    FieldElement
+      seed BitString (Optional)
+    
+    EcPoint ::= Octet String
+    
+    EcDomain ::= OID
 
-Curve::= Sequence
-  a    FieldElement
-  b    FieldElement
-  seed BitString (Optional)
-
-EcPoint ::= Octet String
-
-EcDomain ::= OID
-
-SpecifiedEcDomain ::= Sequence
-  Version - SpecifiedEcDomainVersion
-  FieldID - FieldID
-  curve   - Curve
-  Base    - EcPoint (This is the curve generator point)
-  Order   - Integer
-  Cofactor- Integer
-
-Optional parameters include:
-  HashAlgo - Hashing Algorithm OId
-
-
-https://tools.ietf.org/html/draft-ietf-pkix-ecc-pkalgs-01#page-11 <-- Seems relevant to this
+    SpecifiedEcDomain ::= Sequence
+      Version - SpecifiedEcDomainVersion
+      FieldID - FieldID
+      curve   - Curve
+      Base    - EcPoint (This is the curve generator point)
+      Order   - Integer
+      Cofactor- Integer
+    
+    Optional parameters include:
+      HashAlgo - Hashing Algorithm OId
+    
+    https://tools.ietf.org/html/draft-ietf-pkix-ecc-pkalgs-01#page-11 <-- Seems relevant to this
 
 
 **Couple Signer/HmacDrbg with Curve size**
@@ -59,7 +57,6 @@ I'm not sure encryption functionality should be in the class, as EcDH is a key a
 Furthermore, since I'm reviewing the library to use a specified hash function, it seems the casual use of `$key = hash("sha256", $this->calculateSharedKey(), true)` might frustrate some attempts at using something else. IIRC, a hash function is sometimes advised to avoid a bias in the shared key (the shared point's X coordinate). It may not be essential to DH.
 
 
-
 **Signed Message Encoding**
 
 Now that we can share signing parameters, we need to be able to share signatures. 
@@ -67,7 +64,7 @@ I have not found an encoding scheme for EC that is relevant yet. I have added a 
 
 It seems signatures usually have more than this encoded in them, I will update here as I go on. 
 
-It seems likely we will have to add support for more structures. SenderPublicKey being one. 
+It seems likely we will have to add support for more structures. `SenderPublicKey` being one. 
 Some sites mention including the message WITH the signature. Not sure if that's always a good idea. 
 
 
